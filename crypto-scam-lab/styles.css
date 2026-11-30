@@ -77,6 +77,15 @@ a {
   text-decoration: none;
 }
 
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
 h1,
 h2,
 h3,
@@ -3309,6 +3318,7 @@ body {
   box-shadow: none;
 }
 
+.portfolio-link,
 .source-link {
   flex: 0 0 auto;
   color: var(--muted);
@@ -3317,6 +3327,9 @@ body {
   white-space: nowrap;
 }
 
+.portfolio-link { color: var(--accent-strong); }
+
+.portfolio-link:hover,
 .source-link:hover { color: var(--accent-strong); }
 
 .console-main {
