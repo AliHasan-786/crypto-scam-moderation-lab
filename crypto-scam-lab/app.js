@@ -118,7 +118,7 @@ const consoleModules = [
     subtitle: "The central question",
     group: "",
     title: "The story",
-    description: "What this project is, why it exists, and a live demo you can try without reading anything else.",
+    description: "What it does and a demo you can try.",
     featured: true,
   },
   {
@@ -469,7 +469,7 @@ const testerMutations = [
   },
 ];
 
-const assignmentPolicyBrief = [
+const policyBrief = [
   {
     label: "Harm definition",
     title: "Investment scams, not crypto discussion",
@@ -504,10 +504,10 @@ const assignmentPolicyBrief = [
 
 const primerSteps = [
   {
-    label: "Policy proposal",
+    label: "Policy brief",
     title: "Define the boundary",
     text:
-      "Assignment 2 established what counts as investment-scam harm, how it spreads on Bluesky, why the platform should act, and where intervention would overreach.",
+      "I defined investment-scam harm, how it spreads on Bluesky, why the platform should act, and where intervention would overreach.",
   },
   {
     label: "Coursework prototype",
@@ -2054,17 +2054,17 @@ function renderProjectPrimer() {
 
       <section class="policy-brief" aria-labelledby="policy-brief-title">
         <header class="policy-brief-head">
-          <span class="section-label">Assignment 2, distilled</span>
+          <span class="section-label">Policy brief</span>
           <div>
-            <h3 id="policy-brief-title">The policy proposal behind the product</h3>
+            <h3 id="policy-brief-title">The policy behind the product</h3>
             <p>
-              Assignment 2 asked a concrete decision question: how should Bluesky reduce investment scams
-              without suppressing legitimate financial speech? The proposal answered it in five parts.
+              How should Bluesky reduce investment scams without suppressing legitimate financial speech?
+              This policy brief answers that question in five parts.
             </p>
           </div>
         </header>
         <div class="policy-brief-grid">
-          ${assignmentPolicyBrief
+          ${policyBrief
             .map(
               (item, index) => `
                 <article class="policy-brief-item">
@@ -2278,7 +2278,7 @@ function renderWelcome() {
             <span>Label only with strong evidence. Review uncertainty. Leave protected speech alone.</span>
           </div>
           <div class="welcome-stat">
-            <strong>${errSummary.falsePositiveCount ?? 8} mistakes</strong>
+            <strong>${errSummary.falsePositiveCount ?? 8} ${(errSummary.falsePositiveCount ?? 8) === 1 ? "mistake" : "mistakes"}</strong>
             <span>False positives published and explained instead of hidden.</span>
           </div>
           <div class="welcome-stat">
@@ -2289,7 +2289,7 @@ function renderWelcome() {
         <div class="welcome-paths">
           <button type="button" class="path-card" data-scroll-story>
             <strong>Read the policy</strong>
-            <span>The original proposal, distilled into the decisions this system makes.</span>
+            <span>The decisions this system makes, in one short brief.</span>
           </button>
           <button type="button" class="path-card" data-goto="tester">
             <strong>Try the boundary</strong>
@@ -2305,7 +2305,7 @@ function renderWelcome() {
       <section class="panel welcome-tester" id="hero-tester">
         <div class="section-label">Try it yourself</div>
         <h2>Paste any post. The verdict updates as you type.</h2>
-        <p class="welcome-hint">The same words appear in a scam and in a warning about that scam. The score alone can't tell them apart - stance can. Try all four:</p>
+        <p class="welcome-hint">The same words appear in a scam and in a warning about that scam. The score alone cannot tell them apart. Stance can. Try all four:</p>
         <div class="hero-presets">
           ${heroPresets
             .map(
@@ -2877,6 +2877,7 @@ function renderConsoleNav() {
           })
           .join("")}
       </nav>
+      <a class="portfolio-link" href="https://ali-hasan-ai.vercel.app/#labs" aria-label="Return to all projects">All projects</a>
       <a class="source-link" href="${REPO_URL}" target="_blank" rel="noopener">Source &amp; methods</a>
     </header>
   `;
